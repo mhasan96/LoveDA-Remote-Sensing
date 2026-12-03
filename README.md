@@ -49,7 +49,7 @@ flowchart LR
 
 The two protocols use different pixel grids. This comparison demonstrates the effect of the overall inference protocol; it does not isolate the effects of resolution and overlap averaging. It is not evidence that additional fine-tuning improved the model.
 
-These are validation results from this project, not test-set leaderboard scores or reproduced results from other methods.
+Evaluation uses the LoveDA validation set; test-set evaluation is not included.
 
 ## Class-wise validation IoU
 
@@ -74,7 +74,7 @@ Temperature scaling reduced ECE from **11.21% to 2.85% under the 512 × 512 resi
 ## What the experiments establish
 
 - Full training was completed for B2 with weighted CE + Dice. Short B0/CE and B2/CE runs checked that the pipeline worked; they are not full-training baseline comparisons.
-- Preserving native-resolution detail through tiled inference improved the reported validation mIoU for the retained checkpoint.
+- Preserving native-resolution detail through tiled inference improved the validation mIoU for the retained checkpoint.
 - Further training did not improve the checkpoint-selection score.
 - Calibration and segmentation accuracy answer different questions; tiled-protocol calibration remains to be evaluated.
 - Urban-to-rural and rural-to-urban transfer still need separate experiments with fixed training and evaluation protocols.
@@ -87,7 +87,7 @@ Complete the full B2 cross-entropy baseline; compare resized, non-overlapping, a
 
 | Path | Contents |
 | --- | --- |
-| `assets/` | Charts of recorded validation metrics and figure provenance |
+| `assets/` | Validation result charts |
 | `results/inference.csv` | Overall inference comparison |
 | `results/class-iou.csv` | Class-wise validation IoU |
 
