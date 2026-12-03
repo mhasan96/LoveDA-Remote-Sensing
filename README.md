@@ -17,15 +17,15 @@
 
 This project studies how training, spatial resolution, inference strategy, and confidence calibration affect urban and rural land-cover segmentation. The pipeline uses **SegFormer-B2**, weighted cross-entropy plus Dice training, and overlapping tiled inference on the LoveDA dataset.
 
-**Research status:** Ongoing experimental project. Still working on to improve the performance. Code will be released when the full experiment is done. 
+**Research status:** ongoing experimental project. Further training and evaluation are in progress; see [code availability](#code-availability) for release plans.
 
 ## Approach
 
 1. Validate image and mask loading, class handling, training, and evaluation with quick runs.
-2. Fine-tune SegFormer-B2 using **512 × 512 crops**, augmentation, mixed precision, and source-selection monitoring.
+2. Fine-tune SegFormer-B2 using **512 × 512 crops**, augmentation, mixed precision, and checkpoint monitoring.
 3. Evaluate confidence using temperature scaling, expected calibration error (ECE), negative log likelihood, and Brier score.
 4. Compare resized inference with overlapping **512 × 512 tiles on native 1024 × 1024 images**.
-5. Inspect class-wise gains and losses rather than relying on mIoU alone.
+5. Inspect results for each land-cover class alongside overall mIoU.
 
 ```mermaid
 flowchart LR
@@ -49,7 +49,7 @@ flowchart LR
 
 The two protocols use different pixel grids. This comparison demonstrates the effect of the overall inference protocol; it does not isolate the effects of resolution and overlap averaging. It is not evidence that additional fine-tuning improved the model.
 
-The measured project values above take precedence over preliminary or reference numbers that may appear in earlier CV drafts. Published methods are not presented as personally reproduced baselines.
+These are validation results from this project, not test-set leaderboard scores or reproduced results from other methods.
 
 ## Class-wise validation IoU
 
@@ -65,7 +65,7 @@ The measured project values above take precedence over preliminary or reference 
 
 ![Class-wise IoU for resized and tiled validation inference](assets/class-results.png)
 
-Six classes improve under tiled inference, while Agriculture decreases. The figures visualize recorded metrics; they are not simulated prediction maps. Small discrepancies between differences calculated from rounded entries and any earlier unrounded summaries should be resolved from the original evaluation outputs.
+Tiled inference improves IoU for six classes, while Agriculture decreases. The charts show the recorded validation metrics.
 
 ## Calibration
 
@@ -73,11 +73,11 @@ Temperature scaling reduced ECE from **11.21% to 2.85% under the 512 × 512 resi
 
 ## What the experiments establish
 
-- Full training was completed for B2 with weighted CE + Dice. Quick B0/CE and B2/CE runs establish pipeline operation, not matched full-training superiority.
+- Full training was completed for B2 with weighted CE + Dice. Short B0/CE and B2/CE runs checked that the pipeline worked; they are not full-training baseline comparisons.
 - Preserving native-resolution detail through tiled inference improved the reported validation mIoU for the retained checkpoint.
-- Additional targeted continuation training did not produce the selected improvement.
+- Further training did not improve the checkpoint-selection score.
 - Calibration and segmentation accuracy answer different questions; tiled-protocol calibration remains to be evaluated.
-- Urban-to-rural and rural-to-urban source-only experiments require their own separately reported, locked protocols before domain-generalization claims can be made.
+- Urban-to-rural and rural-to-urban transfer still need separate experiments with fixed training and evaluation protocols.
 
 ## Next evaluation steps
 
@@ -93,7 +93,7 @@ Complete the full B2 cross-entropy baseline; compare resized, non-overlapping, a
 
 ## Code availability
 
-**Code will be available upon acceptance of the associated paper.** The project is currently under development;
+**Code will be available upon acceptance of the associated paper.** The project is currently under development.
 
 ## Resources
 
